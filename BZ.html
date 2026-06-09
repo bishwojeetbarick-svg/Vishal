@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhijeet | B Z proider & soluation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen selection:bg-brand-500 selection:text-white">
+
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-100 dark:border-slate-900 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-400 flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-brand-500/20">
+                        B
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-brand-600 to-indigo-500 dark:from-brand-400 dark:to-indigo-300 bg-clip-text text-transparent">B Z proider</span>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 font-medium tracking-widest uppercase -mt-1">& soluation</p>
+                    </div>
+                </div>
+
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a>
+                    <a href="#about" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+                    <a href="#services" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Services</a>
+                    <a href="#estimator" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Project Estimator</a>
+                    <a href="#contact" class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
+                </nav>
+
+                <div class="flex items-center gap-4">
+                    <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all" aria-label="Toggle Dark Mode">
+                        <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+
+                    <a href="#contact" class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-all shadow-md shadow-brand-500/10 hover:shadow-brand-500/20">
+                        Get Started
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-100 dark:border-slate-900 bg-white dark:bg-slate-950 px-4 py-4 space-y-3 transition-all duration-300">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">Home</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">About</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">Services</a>
+            <a href="#estimator" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">Project Estimator</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">Contact</a>
+        </div>
+    </header>
+
+    <section id="home" class="relative pt-8 pb-20 md:py-32 overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none opacity-30 dark:opacity-40">
+            <div class="absolute -top-[20%] -left-[10%] w-[50%] h-[60%] rounded-full bg-gradient-to-tr from-brand-400 to-indigo-300 blur-[120px]"></div>
+            <div class="absolute top-[40%] -right-[10%] w-[50%] h-[60%] rounded-full bg-gradient-to-br from-indigo-400 to-purple-400 blur-[120px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-100/80 dark:bg-brand-900/40 border border-brand-200/50 dark:border-brand-800/50 text-brand-700 dark:text-brand-300 font-bold text-xs uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Govt. Registered MSME
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
+                        Building Mumbai's <br class="hidden sm:inline">
+                        <span class="bg-gradient-to-r from-brand-600 via-indigo-500 to-indigo-600 dark:from-brand-400 dark:via-indigo-300 dark:to-indigo-400 bg-clip-text text-transparent">Digital Future</span>
+                    </h1>
+
+                    <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                        Empowering Mumbai's hardworking small business owners with professional, high-performance digital tools previously available only to major enterprises. Let's build your brand online.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base transition-all shadow-xl shadow-brand-500/20 hover:shadow-brand-500/35 hover:-translate-y-0.5 text-center">
+                            Launch Your Project
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-800 font-bold text-base transition-all hover:-translate-y-0.5 text-center">
+                            Explore Services
+                        </a>
+                    </div>
+
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200/60 dark:border-slate-800/60 max-w-lg mx-auto lg:mx-0 text-left">
+                        <div>
+                            <p class="text-2xl font-bold text-slate-900 dark:text-white">100%</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Personally Managed</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-slate-900 dark:text-white">MSME</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Registered Entity</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-slate-900 dark:text-white">Mumbai</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Vile Parle Local</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm sm:max-w-md group">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-600 to-indigo-400 rounded-3xl rotate-3 scale-105 opacity-20 group-hover:rotate-6 transition-all duration-500"></div>
+                        <div class="absolute inset-0 bg-gradient-to-bl from-purple-500 to-indigo-500 rounded-3xl -rotate-3 scale-102 opacity-10 group-hover:-rotate-4 transition-all duration-500"></div>
+                        
+                        <div class="relative bg-white dark:bg-slate-900 p-4 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-2xl transition-all">
+                            <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800">
+                                <img src="https://res.cloudinary.com/duq1f7pvq/image/upload/v1777445842/WhatsApp_Image_2026-04-29_at_12.26.48_PM_croxqs.jpg" 
+                                     alt="Abhijeet" 
+                                     class="w-full h-full object-cover"
+                                     onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                                
+                                <div class="absolute bottom-6 left-6 right-6 text-white">
+                                    <p class="text-xs font-bold text-brand-300 uppercase tracking-widest">Lead Engineer / Strategist</p>
+                                    <h3 class="text-2xl font-extrabold mt-0.5">Abhijeet</h3>
+                                    <p class="text-sm text-slate-200 mt-1">B Z proider & soluation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest mb-3">Our Core Philosophy</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Meet the Minds Behind Your Success</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900">
+                        <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-wide block mb-2">Vision & Foundation</span>
+                        <p class="text-lg font-bold text-slate-800 dark:text-slate-100 leading-snug">
+                            "B Z proider & soluation was founded by Vishal Mhaske with one goal — to empower Mumbai's hardworking small business owners with professional digital tools previously available only to big companies."
+                        </p>
+                    </div>
+
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                        Based in the heart of Mumbai at <strong class="text-slate-950 dark:text-slate-50">Vile Parle (East)</strong>, Abhijeet and the team at B Z proider & soluation bridge the gap between heavy software systems and hyper-local retail demands. As a Govt. Registered MSME, we ensure all collaborations carry rigorous accountability, absolute transparency, and impeccable technical design.
+                    </p>
+
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-sm">✓</span>
+                            <span class="text-slate-700 dark:text-slate-200 font-semibold text-sm">Every project is personally handled with absolute integrity and craftsmanship.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-sm">✓</span>
+                            <span class="text-slate-700 dark:text-slate-200 font-semibold text-sm">Empowering Local Stores, MSMEs, Professionals, and Brands in Mumbai.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-sm">✓</span>
+                            <span class="text-slate-700 dark:text-slate-200 font-semibold text-sm">Advanced local integrations including Local Google Map presence, WhatsApp checkout.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-8 rounded-3xl bg-brand-50 dark:bg-brand-950/20 border border-brand-100 dark:border-brand-900/30 text-center">
+                        <p class="text-4xl font-extrabold text-brand-600 dark:text-brand-400">MSME</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 font-bold mt-2">Government Registered</p>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Authorized Agency</p>
+                    </div>
+
+                    <div class="p-8 rounded-3xl bg-indigo-50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/30 text-center">
+                        <p class="text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">100%</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 font-bold mt-2">Personal Care</p>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">No Outsourced Devs</p>
+                    </div>
+
+                    <div class="p-8 rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-center col-span-2">
+                        <span class="text-xs font-bold text-brand-500 tracking-widest uppercase block mb-1">Our Base Location</span>
+                        <p class="text-lg font-bold text-slate-800 dark:text-slate-200">Vile Parle (East), Mumbai 400099</p>
+                        <a href="https://maps.google.com/maps?ll=19.100656,72.857264&z=16&t=m&hl=en-IN&gl=US&mapclient=embed&cid=11489998864207505868" 
+                           target="_blank" 
+                           rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline mt-2">
+                            View on Google Maps 
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 bg-slate-50 dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest mb-3">What We Do</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Tailored Digital Solutions</h3>
+                <p class="text-slate-600 dark:text-slate-300 mt-4 max-w-xl mx-auto font-medium">
+                    We construct professional assets built specifically to enhance engagement, drive customer inquiries, and convert web visitors.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-900 hover:shadow-xl hover:shadow-brand-500/5 hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Modern Web Development</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Optimized, responsive landing pages, business landing assets, and interactive systems crafted using best-in-class frameworks. No templates; fully custom code.
+                    </p>
+                </div>
+
+                <div class="group bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-900 hover:shadow-xl hover:shadow-brand-500/5 hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">E-Commerce & Retail Shop Setup</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Convert visitors into orders with seamless local checkout options, integrated payment flows, and lightweight store catalogs matching customer habits.
+                    </p>
+                </div>
+
+                <div class="group bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-900 hover:shadow-xl hover:shadow-brand-500/5 hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Local SEO & Google Business</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Ensure local customers find your business first on Search & Maps. Custom strategies built around Mumbai geographic search patterns.
+                    </p>
+                </div>
+
+                <div class="group bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-900 hover:shadow-xl hover:shadow-brand-500/5 hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Govt. MSME Compliance Support</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Guidance on standard small business digital processes, registration frameworks, and professional digital identity practices for local brands.
+                    </p>
+                </div>
+
+                <div class="group bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-900 hover:shadow-xl hover:shadow-brand-500/5 hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">WhatsApp Business API Setup</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Build customized client engagement automations, order notifications, and quick communication pathways directly into customer smartphones.
+                    </p>
+                </div>
+
+                <div class="group bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-900 hover:shadow-xl hover:shadow-brand-500/5 hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">High-Speed Cloud Hosting</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        Fast server deployment guarantees excellent loading metrics for target users browsing on low bandwidth connections, ensuring clean UX.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="estimator" class="py-20 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest block">Interactive Estimator</span>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+                        Calculate Your Digital Investment
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                        Use our tool to choose appropriate elements for your business. We provide completely customized bids tailored to Mumbai small business constraints.
+                    </p>
+                    <div class="p-4 rounded-2xl bg-brand-50/60 dark:bg-brand-950/10 border border-brand-100/50 dark:border-brand-900/40 text-slate-700 dark:text-slate-300">
+                        <p class="text-xs font-bold text-brand-700 dark:text-brand-400 uppercase tracking-wider mb-1">💡 Professional Guarantee</p>
+                        <p class="text-xs font-semibold">Every package includes handcoded optimization, security updates support, and custom responsive adaptation.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-100 dark:border-slate-900 shadow-xl">
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                        Customize Scope & Add-Ons
+                    </h4>
+
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Select Core Asset Project</label>
+                            <select id="coreProject" onchange="calculateEstimate()" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                                <option value="8500">Single Page Business Hub / Landing Page (₹8,500)</option>
+                                <option value="15000">Standard Business Portfolio Site [Up to 5 Pages] (₹15,000)</option>
+                                <option value="25000">Custom E-Commerce Storefront (₹25,000)</option>
+                                <option value="0">Custom Business Consultation Package (Custom quote)</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="block text-sm font-bold text-slate-700 dark:text-slate-300">Enhancements & Optimizations</label>
+                            
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer select-none hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-all">
+                                <input type="checkbox" id="seoAddon" value="3500" onchange="calculateEstimate()" class="w-4 h-4 text-brand-600 rounded focus:ring-brand-500">
+                                <div>
+                                    <span class="block text-sm font-bold text-slate-900 dark:text-white">Local Google Maps SEO & Optimization (+ ₹3,500)</span>
+                                    <span class="block text-xs text-slate-500">Guarantees localized search queries trigger your store.</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer select-none hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-all">
+                                <input type="checkbox" id="whatsappAddon" value="4500" onchange="calculateEstimate()" class="w-4 h-4 text-brand-600 rounded focus:ring-brand-500">
+                                <div>
+                                    <span class="block text-sm font-bold text-slate-900 dark:text-white">WhatsApp Integration & Automations (+ ₹4,500)</span>
+                                    <span class="block text-xs text-slate-500">Enables rapid checkout messages directly to your WhatsApp.</span>
+                                </div>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer select-none hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-all">
+                                <input type="checkbox" id="hostingAddon" value="2500" onchange="calculateEstimate()" class="w-4 h-4 text-brand-600 rounded focus:ring-brand-500">
+                                <div>
+                                    <span class="block text-sm font-bold text-slate-900 dark:text-white">Premium Fast Cloud Hosting (1 Year) (+ ₹2,500)</span>
+                                    <span class="block text-xs text-slate-500">Secure global CDN with automatic backup services.</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-brand-600 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-xl shadow-brand-500/10">
+                            <div>
+                                <span class="block text-xs uppercase tracking-widest font-semibold opacity-95">Estimated Total (INR)</span>
+                                <span id="estimateDisplay" class="text-3xl font-extrabold tracking-tight">₹8,500</span>
+                            </div>
+                            <button onclick="applyEstimateToForm()" class="px-5 py-3 rounded-xl bg-white text-brand-600 hover:bg-slate-50 font-bold text-sm transition-all text-center">
+                                Lock in Estimate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-slate-50 dark:bg-slate-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest mb-3">Connect With Us</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Get Your Custom Strategy Consultation</h3>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <a href="tel:+919892415819" class="block p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-900 shadow-md hover:border-brand-500 transition-all group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-400 uppercase">Call or WhatsApp</span>
+                                <span class="block text-lg font-extrabold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">+91 98924 15819</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="mailto:vishalmhaske961@gmail.com" class="block p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-900 shadow-md hover:border-brand-500 transition-all group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold text-slate-400 uppercase">Send Email Query</span>
+                                <span class="block text-lg font-extrabold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">vishalmhaske961@gmail.com</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-900 shadow-md">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold mt-1">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <span class="block text-xs font-bold text-slate-400 uppercase">Headquarters</span>
+                                    <span class="block text-sm font-bold text-slate-800 dark:text-slate-100 mt-1">
+                                        Samrat Ashok Nagar, Vile Parle (East), Mumbai 400099, Maharashtra, India
+                                    </span>
+                                </div>
+                                <a href="https://maps.google.com/maps?ll=19.100656,72.857264&z=16&t=m&hl=en-IN&gl=US&mapclient=embed&cid=11489998864207505868" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer" 
+                                   class="inline-flex items-center gap-2 w-full justify-center py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs transition-all">
+                                    Open on Google Maps
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-100 dark:border-slate-900 shadow-xl">
+                    <h4 class="text-xl font-extrabold text-slate-900 dark:text-white mb-6">Send Abhijeet a Message</h4>
+                    
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Your Name</label>
+                                <input type="text" required id="formName" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="Aarav Sharma">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Phone Number</label>
+                                <input type="tel" required id="formPhone" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="+91 9XXXX XXXXX">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Email Address</label>
+                            <input type="email" required id="formEmail" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="name@business.com">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Discuss your Project Requirements</label>
+                            <textarea rows="4" required id="formMessage" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="Describe what type of landing page or software system your business requires..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base transition-all shadow-lg shadow-brand-500/10 hover:shadow-brand-500/25 flex items-center justify-center gap-2">
+                            Send Secure Inquiry
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-slate-900 text-white dark:bg-white dark:text-slate-950 px-6 py-4 rounded-2xl shadow-2xl border border-slate-800 dark:border-slate-200 flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <p id="toastMessage" class="text-sm font-bold"></p>
+        </div>
+    </div>
+
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-900 py-12 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                
+                <div class="md:col-span-4 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-indigo-400 flex items-center justify-center text-white font-extrabold text-base">
+                            B
+                        </div>
+                        <span class="font-bold text-base text-slate-900 dark:text-white">B Z proider & soluation</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">
+                        A Government of India registered MSME delivering digital capability pathways.
+                    </p>
+                </div>
+
+                <div class="md:col-span-4 flex flex-wrap gap-x-6 gap-y-2 justify-start md:justify-center">
+                    <a href="#home" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Home</a>
+                    <a href="#about" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">About</a>
+                    <a href="#services" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Services</a>
+                    <a href="#contact" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+                </div>
+
+                <div class="md:col-span-4 text-left md:text-right text-xs font-medium text-slate-400 dark:text-slate-500">
+                    <p>© 2026 B Z proider & soluation. All rights reserved.</p>
+                    <p class="mt-1">Managed & Curated by Abhijeet | Founded by Vishal Mhaske.</p>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set Theme Defaults / Handler
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            document.getElementById('sunIcon').classList.remove('hidden');
+            document.getElementById('moonIcon').classList.add('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            document.getElementById('sunIcon').classList.add('hidden');
+            document.getElementById('moonIcon').classList.remove('hidden');
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const sun = document.getElementById('sunIcon');
+            const moon = document.getElementById('moonIcon');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                sun.classList.add('hidden');
+                moon.classList.remove('hidden');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            }
+        }
+
+        // Toggle Mobile Menu Drawer
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Calculate Project Estimate Value dynamically
+        function calculateEstimate() {
+            const coreSelect = document.getElementById('coreProject');
+            const seoCheckbox = document.getElementById('seoAddon');
+            const whatsappCheckbox = document.getElementById('whatsappAddon');
+            const hostingCheckbox = document.getElementById('hostingAddon');
+            const display = document.getElementById('estimateDisplay');
+
+            let total = parseInt(coreSelect.value);
+
+            if (seoCheckbox.checked) total += parseInt(seoCheckbox.value);
+            if (whatsappCheckbox.checked) total += parseInt(whatsappCheckbox.value);
+            if (hostingCheckbox.checked) total += parseInt(hostingCheckbox.value);
+
+            if (total === 0) {
+                display.innerText = "Custom Quote";
+            } else {
+                display.innerText = "₹" + total.toLocaleString('en-IN');
+            }
+        }
+
+        // Apply dynamic quote output directly into custom inquiry box
+        function applyEstimateToForm() {
+            const coreSelect = document.getElementById('coreProject');
+            const selectedText = coreSelect.options[coreSelect.selectedIndex].text;
+            const estimateStr = document.getElementById('estimateDisplay').innerText;
+            const textarea = document.getElementById('formMessage');
+
+            textarea.value = `Hi Abhijeet, I am interested in the following estimated configuration: \n- ${selectedText}\nTotal Expected Estimate: ${estimateStr}.\n\nLet's discuss my specific business requirements further.`;
+            
+            // Auto scroll down to message form beautifully
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            showToast("Project estimate applied to your form!");
+        }
+
+        // Custom Simulated Form Submission Feedback
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('formName').value;
+            const email = document.getElementById('formEmail').value;
+            const phone = document.getElementById('formPhone').value;
+            const message = document.getElementById('formMessage').value;
+
+            // Trigger elegant feedback toast (No alert used)
+            showToast(`Thank you, ${name}! Your inquiry has been sent to Abhijeet.`);
+
+            // Reset form input values
+            document.getElementById('contactForm').reset();
+            calculateEstimate(); // reset estimator pricing state display
+        }
+
+        // Beautiful custom toast feedback mechanics
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toastMessage.innerText = text;
+            
+            // Pop transition in
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            // Hide toast after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
